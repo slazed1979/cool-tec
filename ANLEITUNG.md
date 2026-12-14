@@ -1,7 +1,7 @@
 # Anleitung – Cool-Tec-Webseite
 
 ## Das CMS (Inhalte ändern)
-1. **https://cool-tec.onrender.com/admin** öffnen – geht am PC, iPhone, iPad, überall.
+1. **https://cool-tec-c3d1.onrender.com/admin** öffnen – geht am PC, iPhone, iPad, überall.
 2. Mit E-Mail + Passwort anmelden. Beim ersten Mal: oben rechts auf **🔑** klicken und ein eigenes Passwort festlegen.
 3. Links den Bereich wählen:
    - **Startseite (Unternehmen)** – Firmenfoto, Text über die Firma, Zahlen, Leistungen, Kontakt

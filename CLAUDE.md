@@ -5,7 +5,7 @@
 - Nutzer ist **farbenblind**: Farben über hell/dunkel erklären, Textkontrast ≥ 4,5:1 messen, Zustände nie nur über Farbe zeigen (immer Symbol/Fettdruck/Form dazu).
 - **Kostenregel:** nur Gratis-Dienste (Render Free, Supabase Free, GitHub). Kostenpflichtiges nur nach ausdrücklicher Zustimmung. (Fotos wurden mit dem vorhandenen ElevenLabs-Abo erzeugt.)
 - Ziel: Webseite für **Cool-Tec** (Klimageräte aller Art), 4 Reiter: Unternehmen (/), Projekte (/projekte), Partner (/partner), Jobs (/jobs, Detail /jobs/<id>, Bewerbung per E-Mail oder Formular mit vorbelegtem Betreff). Vorbild-Layout: BM Project (Kopfzeile mit Öffnungszeiten/Telefon/E-Mail rechts oben, Logo links, Reiter rechts, großes Startbild). Inhalte fiktiv.
-- Repo: https://github.com/slazed1979/cool-tec (privat). Render-Dienst `cool-tec` (Workspace „My Workspace“, Region Frankfurt, Free).
+- Repo: https://github.com/slazed1979/cool-tec (privat). Render-Dienst `cool-tec` (Workspace „Webseiten“, eigener Arbeitsbereich wegen der 750 Freistunden; Region Frankfurt, Free). Am 14.12.2026 aus „My Workspace“ umgezogen → neue Adresse `cool-tec-c3d1.onrender.com` (alte Adresse bleibt bei Render gesperrt).
 
 ## Arbeitsweise (Pflicht, wie BerdorfSite)
 Nie direkt auf `main` arbeiten. Immer auf einem eigenen Arbeitszweig (`claude/…`) committen.
@@ -16,7 +16,7 @@ Nie direkt auf `main` arbeiten. Immer auf einem eigenen Arbeitszweig (`claude/�
 5. Nach dem Push prüfen, ob Render die neue Version live hat (`list_deploys`), und dem Nutzer Bescheid geben.
 Keine Arbeit nur lokal liegen lassen – der Arbeitszweig wird immer gepusht.
 - **Render** (`cool-tec`) veröffentlicht **nur** den Branch `main` (Auto-Deploy bei Commit, keine PR-Vorschauen).
-- Vorschau: https://cool-tec.onrender.com (Free-Plan: schläft nach 15 min, erster Aufruf dauert ~30–60 s). CMS: `/admin`.
+- Vorschau: https://cool-tec-c3d1.onrender.com (Free-Plan: schläft nach 15 min, erster Aufruf dauert ~30–60 s). CMS: `/admin`.
 - Ändern sich Inhalte in der Datenbank mit (neue Felder/Sammlungen), DB-Update erst einspielen, wenn Render die neue Version live hat.
 - `.github/workflows/test.yml` prüft zusätzlich jeden manuell angelegten Pull Request.
 - `gh` funktioniert in der Cloud-Umgebung nicht. Falls Auto-Merge ausfällt: PR-Link `https://github.com/slazed1979/cool-tec/pull/new/<branch>` dem Nutzer geben; er führt nach grünem Check selbst zusammen.

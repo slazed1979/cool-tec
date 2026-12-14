@@ -3,8 +3,8 @@
 Responsive Webseite für **Cool-Tec** (Klima- & Kältetechnik, Luxemburg) mit einfachem CMS, in dem **alles** änderbar ist.
 Vier Reiter: **Unternehmen** (Startseite) · **Projekte** · **Partner** · **Jobs**. Zweisprachig **Deutsch / Französisch** (Umschalter oben rechts). Alle Inhalte sind vorerst **fiktiv** (Platzhalter).
 
-- **Webseite:** https://cool-tec.onrender.com
-- **CMS:** https://cool-tec.onrender.com/admin
+- **Webseite:** https://cool-tec-c3d1.onrender.com
+- **CMS:** https://cool-tec-c3d1.onrender.com/admin
 - **Anleitung für Menschen:** [ANLEITUNG.md](ANLEITUNG.md) · **Technik-Notizen:** [CLAUDE.md](CLAUDE.md)
 
 ```bash

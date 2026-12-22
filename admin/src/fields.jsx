@@ -94,7 +94,9 @@ function Input({ field, value, onChange, ctx }) {
         <label className="switch"><input type="checkbox" checked={value === true} onChange={(e) => onChange(e.target.checked)} /> <span>{value === true ? 'Ja' : 'Nein'}</span></label>
       );
     case 'category': {
-      const cats = ctx.rows.find((r) => r.collection === 'projectsPage')?.data?.categories || [];
+      // Auswahl aus einer Liste einer anderen Seite: Standard = Projekt-Bereiche; field.source = { collection, key } z. B. Personal-Gruppen
+      const src = field.source || { collection: 'projectsPage', key: 'categories' };
+      const cats = ctx.rows.find((r) => r.collection === src.collection)?.data?.[src.key] || [];
       const key = (c) => label(c);
       const cur = cats.findIndex((c) => key(c) === key(value));
       return (

@@ -258,6 +258,22 @@ a.brand2:hover span { text-decoration: underline; color: var(--navy); }
 .facts .btn .ic { order: -1; }
 .facts-2 { width: 100%; margin-top: 10px; }
 
+/* ---------- Personal (Team) */
+.team-group + .team-group { margin-top: 56px; }
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.person { overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 150px; }
+.person:target { outline: 3px solid var(--sky); }
+.person-photo { aspect-ratio: 4 / 5; background: linear-gradient(160deg, var(--ice), var(--ice-2)); display: grid; place-items: center; overflow: hidden; }
+.person-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; } /* Hochformat, Köpfe bleiben sichtbar */
+.avatar { width: 46%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: .04em; }
+.person-body { padding: 18px 20px 20px; }
+.person-body h3 { font-size: 1.12rem; margin-bottom: .2em; }
+.position { color: var(--muted); font-weight: 600; margin: 0; font-size: 15.5px; }
+.person-contact { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 14.5px; }
+.person-contact li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.person-contact a { overflow-wrap: anywhere; }
+.person-contact .ic { color: var(--blue); flex: none; }
+
 /* ---------- Kontakt */
 .contact { background: linear-gradient(180deg, var(--ice) 0%, #fff 100%); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 6vw, 72px); align-items: start; }
@@ -303,6 +319,7 @@ a.brand2:hover span { text-decoration: underline; color: var(--navy); }
 /* ---------- Handy & Tablet */
 @media (max-width: 1020px) {
   .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+  .team-grid { grid-template-columns: repeat(3, 1fr); }
   .logo-row { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .detail-grid { grid-template-columns: 1fr; }
@@ -351,6 +368,8 @@ a.brand2:hover span { text-decoration: underline; color: var(--navy); }
   .brand img { height: 40px; }
   body { font-size: 16px; }
   .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .person-body { padding: 12px 14px 14px; }
   .form-row, .checks { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
   .btns .btn { flex: 1 1 100%; }

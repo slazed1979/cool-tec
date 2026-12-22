@@ -97,6 +97,13 @@
       "fr": "Emplois"
      },
      "href": "/jobs"
+    },
+    {
+     "label": {
+      "de": "Personal",
+      "fr": "Personnel"
+     },
+     "href": "/personal"
     }
    ],
    "ctaLabel": {
@@ -510,6 +517,37 @@
     "de": "Zurzeit sind keine Stellen ausgeschrieben – Initiativbewerbungen sind aber jederzeit willkommen.",
     "fr": "Aucun poste n’est ouvert actuellement – les candidatures spontanées sont toutefois toujours les bienvenues."
    }
+  }
+ },
+ {
+  "collection": "teamPage",
+  "id": "teamPage",
+  "sort": 1,
+  "published": true,
+  "data": {
+   "eyebrow": {
+    "de": "Team",
+    "fr": "Équipe"
+   },
+   "title": {
+    "de": "Unser Personal",
+    "fr": "Notre personnel"
+   },
+   "text": {
+    "de": "Die Menschen hinter Cool-Tec – erfahren, zuverlässig und immer für Sie da.",
+    "fr": "Les personnes derrière Cool-Tec – expérimentées, fiables et toujours à votre service."
+   },
+   "image": "/img/team.webp",
+   "groups": [
+    {
+     "de": "Führungspersonal",
+     "fr": "Encadrement"
+    },
+    {
+     "de": "Arbeiter",
+     "fr": "Ouvriers"
+    }
+   ]
   }
  },
  {
@@ -1031,6 +1069,78 @@
     "de": "<h2>Ihre Aufgaben</h2><ul><li>Lernen, wie Klima-, Kälte- und Wärmepumpenanlagen funktionieren</li><li>Mitarbeit auf Baustellen und im Service</li><li>Begleitung durch einen festen Ausbilder</li><li>Schulische Ausbildung nach dem luxemburgischen DAP-System</li></ul><h2>Ihr Profil</h2><ul><li>Interesse an Technik und handwerklichem Arbeiten</li><li>Teamgeist und Zuverlässigkeit</li><li>Abschluss der 5e oder vergleichbar</li></ul>",
     "fr": "<h2>Vos missions</h2><ul><li>Apprendre le fonctionnement des installations de climatisation, de froid et des pompes à chaleur</li><li>Participation aux chantiers et au service</li><li>Accompagnement par un tuteur attitré</li><li>Formation scolaire selon le système luxembourgeois DAP</li></ul><h2>Votre profil</h2><ul><li>Intérêt pour la technique et le travail manuel</li><li>Esprit d’équipe et fiabilité</li><li>Classe de 5e réussie ou équivalent</li></ul>"
    }
+  }
+ },
+ {
+  "collection": "team",
+  "id": "person-1",
+  "sort": 1,
+  "published": true,
+  "data": {
+   "name": "Vorname Name",
+   "position": {
+    "de": "Geschäftsführer",
+    "fr": "Gérant"
+   },
+   "group": {
+    "de": "Führungspersonal",
+    "fr": "Encadrement"
+   },
+   "photo": ""
+  }
+ },
+ {
+  "collection": "team",
+  "id": "person-2",
+  "sort": 2,
+  "published": true,
+  "data": {
+   "name": "Vorname Name",
+   "position": {
+    "de": "Technischer Leiter",
+    "fr": "Directeur technique"
+   },
+   "group": {
+    "de": "Führungspersonal",
+    "fr": "Encadrement"
+   },
+   "photo": ""
+  }
+ },
+ {
+  "collection": "team",
+  "id": "person-3",
+  "sort": 3,
+  "published": true,
+  "data": {
+   "name": "Vorname Name",
+   "position": {
+    "de": "Kälteanlagenbauer",
+    "fr": "Frigoriste"
+   },
+   "group": {
+    "de": "Arbeiter",
+    "fr": "Ouvriers"
+   },
+   "photo": ""
+  }
+ },
+ {
+  "collection": "team",
+  "id": "person-4",
+  "sort": 4,
+  "published": true,
+  "data": {
+   "name": "Vorname Name",
+   "position": {
+    "de": "Servicetechniker",
+    "fr": "Technicien de service"
+   },
+   "group": {
+    "de": "Arbeiter",
+    "fr": "Ouvriers"
+   },
+   "photo": ""
   }
  },
  {

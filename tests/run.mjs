@@ -40,7 +40,7 @@ try {
   ok(/class="lang"[\s\S]*?lang-on[^>]*>DE<[\s\S]*?href="\/lang\/fr\?r=%2F"/.test(home), 'Sprachumschalter DE|FR fehlt oben rechts');
   ok(/class="brand"[\s\S]*?\/brand\/logo-cooltec\.png/.test(home), 'Logo oben links fehlt');
   ok(home.includes('Montag – Freitag') && home.includes('info@cool-tec.lu'), 'Öffnungszeiten/E-Mail oben rechts fehlen');
-  ok((home.match(/<nav id="hauptmenu"[\s\S]*?<\/ul>/)?.[0].match(/<li>/g) || []).length === 4, 'Hauptmenü hat nicht genau 4 Reiter (Unternehmen, Projekte, Partner, Jobs)');
+  ok((home.match(/<nav id="hauptmenu"[\s\S]*?<\/ul>/)?.[0].match(/<li>/g) || []).length === 5, 'Hauptmenü hat nicht genau 5 Reiter (Unternehmen, Projekte, Partner, Jobs, Personal)');
   ok(home.includes('aria-current="page"'), 'aktiver Reiter nicht markiert');
   ok(home.includes('id="kontakt"') && home.includes('action="/kontakt"'), 'Kontaktformular fehlt');
   ok(home.includes('name="viewport"'), 'Responsive: viewport fehlt');
@@ -69,6 +69,20 @@ try {
   ok(/class="brands"[\s\S]*?class="brand2"[\s\S]*?\/brand\/bm-project\.png[\s\S]*?by Cool-Tec/.test(home), 'Zweites Logo (BM Project) mit Zusatz fehlt');
   ok((await get('/brand/bm-project.png')).status === 200, 'Datei bm-project.png fehlt');
   ok(/<a class="brand2" href="https:\/\/bmproject\.lu\/" target="_blank" rel="noopener">/.test(home), 'Zweites Logo: Link zu bmproject.lu (neuer Tab) fehlt');
+
+  // ---- Personal (Team mit Gruppen)
+  const team = await (await get('/personal')).text();
+  ok(team.includes('aria-current="page">Personal'), 'Personal-Seite: Reiter nicht markiert');
+  const gi = [team.indexOf('>Führungspersonal<'), team.indexOf('>Arbeiter<')];
+  ok(gi[0] > 0 && gi[1] > gi[0], 'Personal: Gruppen fehlen oder falsche Reihenfolge');
+  ok((team.match(/class="card person"/g) || []).length === 4 && team.includes('class="position">Geschäftsführer<'), 'Personal: Personen-Karten mit Position fehlen');
+  ok(/class="avatar"[^>]*>VN</.test(team), 'Personal: Initialen-Platzhalter ohne Foto fehlt');
+  const teamFr = await (await get('/personal', { headers: { cookie: 'lang=fr' } })).text();
+  ok(teamFr.includes('>Encadrement<') && teamFr.includes('>Ouvriers<') && teamFr.includes('>Gérant<'), 'Personal: FR nicht übersetzt');
+  const { teamList } = await import('../server/views.mjs');
+  const tctx = { lang: 'de', path: '/personal', version: 't', site: { name: 'X', nav: [] }, data: { home: { hero: {} }, teamPage: { title: 'Team', groups: ['A'] }, team: [{ id: 'p', name: 'Anna Muster', group: 'Neu', photo: '/img/x.webp', position: 'Chefin' }] } };
+  const th = teamList(tctx);
+  ok(th.includes('>Weitere<') && th.includes('src="/img/x.webp"'), 'Personal: Person ohne bekannte Gruppe oder Foto wird nicht gezeigt');
 
   // ---- Jobs
   const jobs = await (await get('/jobs')).text();

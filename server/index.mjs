@@ -128,7 +128,7 @@ const server = http.createServer(async (req, res) => {
     if (path === '/api/status') {
       const d = await getData();
       res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' });
-      return res.end(JSON.stringify({ source, languages: CODES, projects: d.projects.length, partners: d.partners.length, jobs: d.jobs.length, pages: d.pages.length }));
+      return res.end(JSON.stringify({ source, languages: CODES, projects: d.projects.length, partners: d.partners.length, jobs: d.jobs.length, team: d.team.length, pages: d.pages.length }));
     }
 
     // ---- Statische Dateien
@@ -193,6 +193,7 @@ const server = http.createServer(async (req, res) => {
       if (p) return page(V.projectDetail(ctx, p));
     }
     if (path === '/partner') return page(V.partnerList(ctx));
+    if (path === '/personal') return page(V.teamList(ctx));
     if (path === '/jobs') return page(V.jobList(ctx));
     const jm = path.match(/^\/jobs\/([\w.-]+)$/);
     if (jm) {

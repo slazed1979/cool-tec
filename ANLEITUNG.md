@@ -8,6 +8,8 @@
    - **Seite „Projekte“ / Seite „Partner“** – Überschriften, Einleitung, Hintergrundbild, Filter-Bereiche
    - **Projekte** – Referenzen anlegen, ändern, löschen, Reihenfolge mit ↑ ↓
    - **Partner** – Partner mit Logo, Text, „Partner seit“
+   - **Personal** – Mitarbeiter mit Foto, Name, Position (optional Telefon/E-Mail) und Gruppe; Reihenfolge mit ↑ ↓. Ohne Foto erscheinen die Initialen. Fotos am besten im Hochformat, Gesicht im oberen Drittel.
+   - **Seite „Personal“** – Überschrift, Text und die **Gruppen** (z. B. Führungspersonal, Arbeiter). Neue Gruppe: „+ Zeile“, Reihenfolge der Gruppen = Reihenfolge auf der Seite. Nach dem Umbenennen einer Gruppe die Personen neu zuordnen.
    - **Jobs** – offene Stellen; besetzt? „Veröffentlicht“ ausschalten
    - **Seite „Jobs“** – Einleitung, Vorteile für Bewerber, Bewerbungstext
    - **Weitere Seiten** – Impressum, Datenschutz, eigene Seiten

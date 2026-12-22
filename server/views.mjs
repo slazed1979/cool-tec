@@ -435,3 +435,45 @@ ${others.length ? `<section class="section"><div class="wrap">${head('', T('Weit
 ${contactSection(ctx, { eyebrow: T('Bewerbung'), title: jp.applyTitle || T('So bewerben Sie sich'), text: jp.applyText, subject: T('Bewerbung') + ': ' + (j.title || '') })}`;
   return layout(ctx, { title: j.title, description: j.summary, active: '/jobs', body, image: jp.image });
 }
+
+// ------------------------------------------------------------------ Personal (Team)
+const initials = (name) => String(name || '?').trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
+const tel2 = (s) => 'tel:' + String(s || '').replace(/[^\d+]/g, '');
+
+function personCard(p) {
+  return `<article class="card person" id="${esc(p.id)}">
+    <div class="person-photo">${p.photo ? img(p.photo, p.name, 'loading="lazy" width="400" height="500"') : `<span class="avatar" aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
+    <div class="person-body">
+      <h3>${esc(p.name)}</h3>
+      ${p.position ? `<p class="position">${esc(p.position)}</p>` : ''}
+      ${p.phone || p.email ? `<ul class="person-contact">
+        ${p.phone ? `<li>${icon('phone', '', 16)}<a href="${tel2(p.phone)}">${esc(p.phone)}</a></li>` : ''}
+        ${p.email ? `<li>${icon('mail', '', 16)}<a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>` : ''}
+      </ul>` : ''}
+    </div>
+  </article>`;
+}
+
+export function teamList(ctx) {
+  setLang(ctx.lang);
+  const { teamPage: tp, team } = ctx.data;
+  // Gruppen in der Reihenfolge aus dem CMS; Personen ohne (bekannte) Gruppe kommen zum Schluss
+  const groups = (tp.groups || []).filter((g) => String(g || '').trim());
+  const sections = groups.map((g) => ({ title: g, people: team.filter((p) => p.group === g) }));
+  const rest = team.filter((p) => !groups.includes(p.group));
+  if (rest.length) sections.push({ title: groups.length ? T('Weitere') : '', people: rest });
+  const body = `
+${pageHero(tp, T('Personal'))}
+<section class="section">
+  <div class="wrap">
+    ${sections.filter((x) => x.people.length).map((x) => `<div class="team-group">
+      ${x.title ? `<h2 class="group-title">${esc(x.title)}</h2>` : ''}
+      <div class="team-grid">${x.people.map(personCard).join('')}</div>
+    </div>`).join('')}
+    ${team.length ? '' : `<p class="empty">${T('Hier stellen wir bald unser Team vor.')}</p>`}
+    ${tp.outro ? `<div class="rich outro card">${rich(tp.outro)}</div>` : ''}
+  </div>
+</section>
+${contactSection(ctx, ctx.data.home.contact || {})}`;
+  return layout(ctx, { title: tp.title || T('Personal'), description: tp.text, active: '/personal', body, image: tp.image });
+}

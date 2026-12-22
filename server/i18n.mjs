@@ -77,6 +77,9 @@ const FR = {
   'Per E-Mail bewerben': 'Postuler par e-mail',
   'Zum Bewerbungsformular': 'Vers le formulaire',
   'Weitere Stellen': 'Autres offres',
+  'Personal': 'Personnel',
+  'Weitere': 'Autres',
+  'Hier stellen wir bald unser Team vor.': 'Nous présenterons bientôt notre équipe ici.',
 };
 
 export const UI = { fr: FR };

@@ -119,6 +119,18 @@ export const COLLECTIONS = [
     ],
   },
   {
+    key: 'teamPage', group: 'Seiten', label: 'Seite „Personal“', emoji: '👷', single: true, singleId: 'teamPage', view: () => '/personal',
+    description: 'Kopfbereich der Personal-Seite und die GRUPPEN (z. B. Führungspersonal, Arbeiter). Die Personen selbst unter „Personal“.',
+    title: () => 'Seite „Personal“',
+    fields: [
+      ...sectionHead,
+      { key: 'text', label: 'Einleitung', type: 'textarea' },
+      { key: 'image', label: 'Hintergrundbild', type: 'image' },
+      { key: 'groups', label: 'Gruppen (Abschnitte auf der Seite)', help: 'Reihenfolge hier = Reihenfolge auf der Seite. Neue Gruppe: „+ Zeile“. Wer umbenennt, muss die Personen danach der neuen Gruppe zuordnen.', type: 'strings' },
+      { key: 'outro', label: 'Text unter dem Team (optional)', type: 'richtext' },
+    ],
+  },
+  {
     key: 'pages', group: 'Seiten', label: 'Weitere Seiten', emoji: '📄', sortable: true, view: (d) => d.path,
     description: 'Impressum, Datenschutz oder beliebige weitere Seiten. Verlinken über Einstellungen → Fußzeilen-Links.',
     title: (d) => L(d.title), subtitle: (d) => d.path,
@@ -183,6 +195,21 @@ export const COLLECTIONS = [
       { key: 'start', label: 'Start', type: 'text', help: 'z. B. ab sofort, September 2027' },
       { key: 'summary', label: 'Kurzbeschreibung (für die Liste)', type: 'textarea' },
       { key: 'html', label: 'Stellenbeschreibung (Aufgaben, Profil …)', type: 'richtext' },
+    ],
+  },
+  {
+    key: 'team', group: 'Inhalte', label: 'Personal', emoji: '👷', sortable: true, view: (d, id) => '/personal#' + id,
+    description: 'Mitarbeiter mit Foto, Name und Position. Gruppe wählen (Gruppen legt man unter „Seite Personal“ an). Reihenfolge mit ↑ ↓.',
+    title: (d) => L(d.name), subtitle: (d) => [L(d.group), L(d.position)].filter(Boolean).join(' · '),
+    newId: (d) => slugify(L(d.name)),
+    defaults: () => ({ name: '', position: { de: '', fr: '' }, group: '', photo: '' }),
+    fields: [
+      { key: 'name', label: 'Name', type: 'text', mono: true },
+      { key: 'position', label: 'Position', type: 'text', help: 'z. B. Geschäftsführer / Gérant' },
+      { key: 'group', label: 'Gruppe', type: 'category', source: { collection: 'teamPage', key: 'groups' } },
+      { key: 'photo', label: 'Foto (am besten Hochformat, Gesicht im oberen Drittel)', type: 'image', help: 'Ohne Foto erscheinen die Initialen.' },
+      { key: 'phone', label: 'Telefon (optional)', type: 'text', mono: true },
+      { key: 'email', label: 'E-Mail (optional)', type: 'text', mono: true },
     ],
   },
   // ------------------------------------------------ Einstellungen

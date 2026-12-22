@@ -31,6 +31,7 @@ const site = {
     { label: 'Projekte', href: '/projekte' },
     { label: 'Partner', href: '/partner' },
     { label: { de: 'Jobs', fr: 'Emplois' }, href: '/jobs' },
+    { label: { de: 'Personal', fr: 'Personnel' }, href: '/personal' },
   ],
   ctaLabel: 'Anfrage stellen',
   ctaHref: '/#kontakt',
@@ -128,6 +129,15 @@ const jobsPage = {
   emptyText: { de: 'Zurzeit sind keine Stellen ausgeschrieben – Initiativbewerbungen sind aber jederzeit willkommen.', fr: 'Aucun poste n’est ouvert actuellement – les candidatures spontanées sont toutefois toujours les bienvenues.' },
 };
 
+const LEAD = { de: 'Führungspersonal', fr: 'Encadrement' };
+const STAFF = { de: 'Arbeiter', fr: 'Ouvriers' };
+const teamPage = {
+  eyebrow: { de: 'Team', fr: 'Équipe' },
+  title: { de: 'Unser Personal', fr: 'Notre personnel' },
+  text: { de: 'Die Menschen hinter Cool-Tec – erfahren, zuverlässig und immer für Sie da.', fr: 'Les personnes derrière Cool-Tec – expérimentées, fiables et toujours à votre service.' },
+  image: '/img/team.webp',
+  groups: [LEAD, STAFF],
+};
 const P = (id, o) => ({ id, ...o });
 const ul = (items) => '<ul>' + items.map((x) => `<li>${x}</li>`).join('') + '</ul>';
 const jobHtml = (de, fr) => ({
@@ -192,6 +202,13 @@ const partners = [
   P('greenair', { name: 'GreenAir Lüftungstechnik', category: 'Planung', logo: '/img/partner/greenair.svg', url: '', text: 'Planungsbüro für Lüftung und Gebäudetechnik – gemeinsame Projekte im Gewerbebau.', since: '2019' }),
 ];
 
+const team = [
+  P('person-1', { name: 'Vorname Name', position: { de: 'Geschäftsführer', fr: 'Gérant' }, group: LEAD, photo: '' }),
+  P('person-2', { name: 'Vorname Name', position: { de: 'Technischer Leiter', fr: 'Directeur technique' }, group: LEAD, photo: '' }),
+  P('person-3', { name: 'Vorname Name', position: { de: 'Kälteanlagenbauer', fr: 'Frigoriste' }, group: STAFF, photo: '' }),
+  P('person-4', { name: 'Vorname Name', position: { de: 'Servicetechniker', fr: 'Technicien de service' }, group: STAFF, photo: '' }),
+];
+
 const legal = (t) => `<p><strong>Hinweis:</strong> Dies ist ein Platzhaltertext. Bitte im CMS unter „Seiten“ durch den echten ${t} ersetzen.</p>`;
 const pages = [
   P('impressum', { title: 'Impressum', path: '/impressum', html: legal('Impressumstext') + '<h2>Angaben zum Unternehmen</h2><p>Cool-Tec S.à r.l.<br>7, rue de l’Innovation<br>L-8399 Windhof<br>Luxemburg</p><p>Telefon: +352 26 31 47 80<br>E-Mail: info@cool-tec.lu</p><p>Handelsregister (RCS): B 000000<br>Niederlassungsgenehmigung: 00000000/0<br>Mehrwertsteuer-Nr.: LU00000000</p><p>Geschäftsführung: Max Mustermann</p>' }),
@@ -205,9 +222,11 @@ const seed = [
   { collection: 'projectsPage', id: 'projectsPage', sort: 1, published: true, data: projectsPage },
   { collection: 'partnersPage', id: 'partnersPage', sort: 1, published: true, data: partnersPage },
   { collection: 'jobsPage', id: 'jobsPage', sort: 1, published: true, data: jobsPage },
+  { collection: 'teamPage', id: 'teamPage', sort: 1, published: true, data: teamPage },
   ...rows('projects', projects),
   ...rows('partners', partners),
   ...rows('jobs', jobs),
+  ...rows('team', team),
   ...rows('pages', pages),
 ];
 for (const r of seed) r.data = bilingual(r.data); // Deutsch + Französisch (tools/i18n/fr.mjs)

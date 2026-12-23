@@ -202,6 +202,12 @@ const server = http.createServer(async (req, res) => {
     }
     const cp = data.pageByPath.get(path);
     if (cp) return page(V.page(ctx, cp));
+    // Adresse mit Großbuchstaben (z. B. /Personal im Menü getippt) → auf die kleingeschriebene Adresse umleiten
+    const lower = path.toLowerCase();
+    if (lower !== path) {
+      const q = url.search || '';
+      return redirect(res, encodeURI(lower) + q, 301);
+    }
     return page(V.notFound(ctx), 404);
   } catch (e) {
     console.error(e);

@@ -49,6 +49,10 @@ try {
   ok((await (await get('/robots.txt')).text()).includes('Disallow: /'), 'robots.txt sperrt Google in der Testphase nicht');
   ok((await get('/')).headers.get('x-robots-tag')?.includes('noindex'), 'Startseite ohne noindex (Testphase)');
   ok((await get('/gibt-es-nicht')).status === 404, '404-Seite liefert nicht 404');
+  const up = await get('/Personal?x=1');
+  ok(up.status === 301 && up.headers.get('location') === '/personal?x=1', 'Großgeschriebene Adresse (/Personal) leitet nicht auf /personal um');
+  ok((await get('/Gibt-Es-Nicht')).headers.get('location') === '/gibt-es-nicht' && (await get('/gibt-es-nicht')).status === 404, 'Umleitung bei Großbuchstaben macht Schleife oder 404 kaputt');
+  ok((await get('/Projekte/Rechenzentrum-Bettembourg')).headers.get('location') === '/projekte/rechenzentrum-bettembourg', 'Projekt-Adresse mit Großbuchstaben wird nicht umgeleitet');
   ok((await get('/projekte/gibt-es-nicht')).status === 404, 'unbekanntes Projekt liefert nicht 404');
   ok((await get('/css/%E0%A4%A')).status !== 500, 'kaputte Adresse führt zu Fehler 500');
   ok((await get('/img/../server/index.mjs')).status !== 200, 'Ordner-Ausbruch möglich');
